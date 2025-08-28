@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>방패 게임 🛡️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>방패 게임 🛡️</h1>
+
+  <div id="gameWrapper">
+    <div id="gameControls">
+      <button id="startBtn">게임 시작</button>
+      <button id="showLeaderboardBtn">랭킹 보기</button>
+    </div>
+
+    <div id="gameArea">
+      <div id="player"></div>
+      <div id="shield"></div>
+    </div>
+
+    <p id="score">점수: 0</p>
+  </div>
+
+  <!-- 랭킹 팝업 -->
+  <div id="leaderboardPopup" class="hidden">
+    <h2>랭킹</h2>
+    <div id="scoreboardList"></div>
+    <button id="closeLeaderboardBtn">닫기</button>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCEsD9r_gFZB8A83Cf8nT9B4RGpZB1RK-4",
+      authDomain: "handsomeguy-8823a.firebaseapp.com",
+      projectId: "handsomeguy-8823a",
+      storageBucket: "handsomeguy-8823a.firebasestorage.app",
+      messagingSenderId: "1027391807157",
+      appId: "1:1027391807157:web:3647a278442f8621b4e8fc",
+      measurementId: "G-NYYX0JL8B5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
